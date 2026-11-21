@@ -25,18 +25,38 @@
 
 **Análises exploratórias (rótulo obrigatório, não confirmatórias):** (E1) Welch no nível da tarefa, ignorando o bloco, para comparar com o pareado (Aula 07); (E2) tempo total (inicial + pós-revisão) com a imputação dos autores; (E3) tempo previsto × tempo real. Todo teste feito será contado no artigo.
 
-## Adendo: pergunta 2 (registrado em 12/11/2026, antes de rodar)
+---
 
-Pedido do professor em aula: um teste com 3 ou mais grupos.
+## Adendo 1 – segunda pergunta com k = 4 grupos (registrado em 12/11/2026, antes de executar)
+
+**Motivo.** Em aula (12/11) o professor pediu que cada projeto inclua um teste com 3 ou mais grupos, com teste paramétrico, não paramétrico justificado, correção de Tukey e d de Cohen, tudo definido antes de executar. **Transparência:** a análise principal (H1) já tinha sido executada em 11/11; nenhum cálculo por tamanho de tarefa foi feito antes deste registro.
 
 | Campo | Conteúdo |
 |---|---|
-| **PERGUNTA 2** | A IA ajuda mais em tarefa curta ou longa? |
-| **GRUPOS (k = 4)** | Tarefa curta sem IA, curta com IA, longa sem IA, longa com IA. Curta: previsão sem IA (`predicted_time_no_ai`) até a mediana (90 min); longa: acima da mediana. |
-| **VD** | log(tempo real ÷ tempo que o próprio dev previa sem IA). Desconta o tamanho da tarefa e o ritmo de cada pessoa. |
-| **H0 / H1** | H0: as 4 médias são iguais. H1: pelo menos uma difere (bilateral). |
-| **TESTE PREVISTO, α** | ANOVA de um fator, α = 0,05. Suposições: Shapiro-Wilk nos resíduos e Levene (mediana). |
-| **TESTE ALTERNATIVO** | Kruskal-Wallis (compara postos, não supõe normalidade). Reportado sempre, como verificação. |
-| **COMPARAÇÕES PAR A PAR** | Se a ANOVA der p < 0,05: Tukey HSD, com p-valores corrigidos. |
-| **EFEITO** | η² da ANOVA; razão de médias geométricas com IC 95% e d de Cohen em cada par. |
-| **AMEAÇA** | Tarefas do mesmo desenvolvedor não são independentes. A pergunta 2 é complementar e não muda a decisão da pergunta 1. |
+| **PERGUNTA 2** | O tempo das tarefas, em relação ao que o próprio desenvolvedor previa sem IA, difere entre tarefas curtas e longas com e sem IA? (A IA ajuda mais em algum tamanho de tarefa?) |
+| **FATOR (k = 4)** | Combinação tamanho × condição: Curta·sem IA, Curta·com IA, Longa·sem IA, Longa·com IA. **Curta** = `predicted_time_no_ai` ≤ mediana das 246 tarefas; **longa** = acima da mediana. A previsão foi feita antes do sorteio, então o tamanho não é afetado pelo tratamento. |
+| **RESPOSTA** | r = ln(`initial_implementation_time` / `predicted_time_no_ai`): quanto a tarefa demorou em relação à previsão sem IA do próprio dev (r < 0: mais rápido que o previsto). Normalizar pela previsão do dev remove parte da diferença de ritmo entre desenvolvedores. |
+| **UNIDADE e n** | Tarefa (246); n por grupo reportado. |
+| **H0₂ / H1₂** | H0₂: as médias de r são iguais nos 4 grupos. H1₂: pelo menos uma média difere (bilateral). α = 0,05. |
+| **TESTE PARAMÉTRICO** | ANOVA de um fator (F). Pressupostos verificados e reportados: Shapiro-Wilk nos resíduos e Levene (mediana) nas variâncias. |
+| **TESTE NÃO PARAMÉTRICO** | Kruskal-Wallis, sempre reportado. Justificativa: razões de tempo podem ter caudas e *outliers*, e o Kruskal-Wallis compara as distribuições por postos, sem supor normalidade. |
+| **SE DER SIGNIFICATIVO** | Se a ANOVA der p < 0,05: Tukey HSD nas 6 comparações par a par, com p corrigido. Se não der, as comparações par a par não são interpretadas como confirmatórias. |
+| **TAMANHO DE EFEITO E IC** | η² da ANOVA. Para os 2 contrastes de interesse (com × sem IA dentro de curtas e dentro de longas): diferença de médias de r com IC 95% de Tukey, convertida em razão exp(·), e d de Cohen (desvio padrão combinado). |
+| **AMEAÇAS** | Tarefas do mesmo desenvolvedor não são independentes (pseudorreplicação); a normalização pela previsão reduz, mas não elimina, esse efeito. Corte na mediana é uma escolha (fixada agora). |
+
+---
+
+## Adendo 2 – base ampliada com a rodada 2 do METR (registrado em 21/11/2026)
+
+**Motivo.** Na orientação, o professor avaliou que a base era pequena demais para conclusões (16 desenvolvedores; poder de 0,40 para detectar redução de 20%) e pediu uma base maior. O próprio METR repetiu o experimento, com o mesmo método, no fim de 2025, e publicou os dados. **Transparência:** antes deste registro, uma conferência rápida já tinha rodado o teste t pareado na rodada 2 e na base combinada. A troca de base foi motivada pelo tamanho da amostra, não por esse resultado. **Nenhum teste, regra de exclusão, variável ou hipótese mudou**: as perguntas 1 e 2, os testes, α, os efeitos e o Tukey são os mesmos do protocolo e do Adendo 1.
+
+| Campo | Conteúdo |
+|---|---|
+| **NOVA FONTE** | METR, *Late-2025 follow-on study* (anúncio em 24/02/2026). Repositório github.com/METR/Measuring-Late-2025-AI-on-OSS-Devs, arquivo `data.csv`, commit `55f0072`, SHA-256 `fa238b37…`. 57 devs, 1.134 tarefas sorteadas, mesma VI (IA permitida × proibida) e mesma VD (`initialImplementationTime`). Licença não declarada → só baixamos por script. |
+| **BASE PRINCIPAL (combinada)** | Rodada 1 inteira (16 devs) + rodada 2 **sem** os devs do painel (`isPanelDeveloper = True`), que já estavam na rodada 1 e cujos IDs não podem ser ligados entre as rodadas. Assim ninguém é contado duas vezes. |
+| **REGRAS DE INCLUSÃO** | Iguais às da rodada 1: só tarefas concluídas (`status = complete`), tempo > 0 e previsão sem IA > 0; no teste pareado, só devs com tarefas nas duas condições. |
+| **PERGUNTA 1** | Mesmo teste t pareado unilateral por desenvolvedor, α = 0,05; Wilcoxon se Shapiro-Wilk em d der p < 0,05; d_z e razão com IC 95%. |
+| **SENSIBILIDADE (rótulo obrigatório)** | O mesmo teste em cada rodada separada: S1 = rodada 1 (resultado original); S2 = rodada 2 com todos os devs que têm as duas condições. Serve para ver se as rodadas concordam. |
+| **PERGUNTA 2** | Exatamente o Adendo 1, aplicado a todas as tarefas válidas da base combinada (nível da tarefa, então entram também os devs com uma só condição); o corte curta/longa passa a ser a mediana da previsão nessa base. |
+| **EXPLORATÓRIAS** | E1 Welch por tarefa na base combinada; E2 regressão dos autores em cada rodada, com a regra de cada artigo (rodada 1: revisão ausente imputada pela média; rodada 2: o script publicado, revisão ausente = 0, erro padrão HC3); E3 previsão dos devs; E4 o efeito mudou entre as rodadas? (Welch nas diferenças d por dev, rodada 2 × rodada 1). |
+| **NOVAS AMEAÇAS** | (1) **Seleção na rodada 2:** segundo o METR, 30–50% dos devs deixaram de fora tarefas que não queriam fazer sem IA, e muitos recusaram participar; isso tende a **subestimar** o ganho da IA. (2) As rodadas são de épocas e ferramentas diferentes (início × fim de 2025). (3) Pagamento caiu de US$ 150/h para US$ 50/h. |
