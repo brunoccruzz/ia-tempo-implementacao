@@ -1,56 +1,63 @@
-Tarefas no arquivo bruto: 246; excluídas pela regra prévia: 0; analisadas: 246
-Desenvolvedores: 16
+Rodada 2 bruta: 1134 tarefas; status: {'complete': 828, 'incomplete': 244, 'ditched': 57, 'corrupted': 3, 'cheating': 2}
+Tarefas concluídas nas duas rodadas: 1074; excluídas por tempo/previsão inválidos: 4
+Devs do painel retirados da base combinada: 10 (137 tarefas)
+BASE COMBINADA (tarefas): 59 devs, 933 tarefas (246 da rodada 1 + 687 da rodada 2)
+BASE COMBINADA (pareada): 55 devs com as duas condições (16 da rodada 1 + 39 novos da rodada 2), 925 tarefas
 
-== Estatística descritiva (tempo de implementação inicial, min) ==
+== Estatística descritiva (base combinada; tempo de implementação inicial, min) ==
 condicao        Com IA  Sem IA
-n_tarefas       136.00  110.00
-media_min       119.54   90.90
-mediana_min      76.00   65.00
-dp_min          118.11   89.40
-q1_min           40.75   40.00
-q3_min          154.25  104.00
-iqr_min         113.50   64.00
-cv_pct           98.81   98.35
-assimetria_g1     2.04    2.68
-media_geom_min   79.76   64.28
-outliers_iqr     11.00    7.00
+n_tarefas       524.00  409.00
+media_min       152.99  156.30
+mediana_min      95.00   80.00
+dp_min          180.23  225.20
+q1_min           40.00   43.00
+q3_min          191.00  166.00
+iqr_min         151.00  123.00
+cv_pct          117.80  144.08
+assimetria_g1     2.71    3.49
+media_geom_min   85.99   82.91
+outliers_iqr     43.00   46.00
 
-== Análise CONFIRMATÓRIA (planejada no protocolo) ==
-Blocos (desenvolvedores) n = 16; tarefas por dev e condição: min 1, máx 15
-Shapiro-Wilk em d: W = 0.977, p = 0.932
-Média de d (log IA − log sem IA) = 0.259 (dp = 0.608)
-Teste t pareado unilateral (H1: µ_d < 0): t(15) = 1.702, p = 0.945
-Razão de médias geométricas IA/sem IA = 1.295 (IC 95% bilateral: [0.937; 1.791])
-  -> variação percentual: +29.5% (IC 95%: [-6.3%; +79.1%])
-Tamanho de efeito d_z (Cohen, pareado) = 0.425
-Desenvolvedores mais lentos com IA (d > 0): 12 de 16
+== Pergunta 1 – análise CONFIRMATÓRIA (base combinada, Adendo 2) ==
+Tarefas por dev e condição: mín 1, máx 46
+[Combinada] n = 55 devs, 925 tarefas | Shapiro W = 0.965, p = 0.110 | t(54) = 0.559, p unilateral = 0.711 | razão = 1.056 [IC95% 0.868; 1.284] | d_z = 0.075 | Wilcoxon p = 0.606 | mais lentos com IA: 30 de 55
+Variação percentual: +5.6% (IC 95%: [-13.2%; +28.4%])
 Teste usado na decisão, pela regra do protocolo: teste t pareado (normalidade não rejeitada)
-Wilcoxon unilateral (só seria o principal se Shapiro p < α): W = 101.0, p = 0.958
-Decisão com α = 0.05: NÃO rejeita H0 (p = 0.945)
+Decisão com α = 0.05: NÃO rejeita H0 (p = 0.711)
 
-== Análises EXPLORATÓRIAS (não planejadas como confirmatórias) ==
-E1 – Welch por tarefa (log): t = 1.920, gl = 240.0, p_uni = 0.972; razão = 1.241 [IC95% 0.994; 1.548]; d de Cohen = 0.244
-E2 – Replicação da regressão dos autores (tempo total; 16 revisões imputadas): efeito = +0.188 [IC95% +0.013; +0.395]
-E3 – Previsão prévia dos devs (média geométrica IA/sem IA): 0.752 (-24.8%)
+== Pergunta 1 – SENSIBILIDADE (cada rodada separada, previsto no Adendo 2) ==
+[S1 Rodada 1 (início 2025)] n = 16 devs, 246 tarefas | Shapiro W = 0.977, p = 0.932 | t(15) = 1.702, p unilateral = 0.945 | razão = 1.295 [IC95% 0.937; 1.791] | d_z = 0.425 | Wilcoxon p = 0.958 | mais lentos com IA: 12 de 16
+[S2 Rodada 2 (fim 2025, todos)] n = 45 devs, 812 tarefas | Shapiro W = 0.950, p = 0.051 | t(44) = -0.190, p unilateral = 0.425 | razão = 0.979 [IC95% 0.782; 1.226] | d_z = -0.028 | Wilcoxon p = 0.244 | mais lentos com IA: 20 de 45
 
-Planejamento: para detectar redução de 20% (dp(d) = 0.608; d_z = 0.37) com poder 80%: n = 48 desenvolvedores; poder com n = 16: 0.40
+== Análises EXPLORATÓRIAS (não confirmatórias) ==
+E1 – Welch por tarefa (log, ignora o bloco): t = 0.490, gl = 885.4, p_uni = 0.688; razão = 1.037 [IC95% 0.896; 1.200]; d de Cohen = 0.032
+E2a – Regressão dos autores, rodada 1 (tempo total, imputação pela média): efeito = +0.188 [IC95% +0.013; +0.395], p = 0.036
+E2b – Script dos autores, rodada 2 (53 devs, 827 tarefas; tempo total, revisão ausente = 0, EP HC3): efeito = -0.058 [IC95% -0.159; +0.054], p = 0.296
+E4 – Rodada 2 × rodada 1 (Welch nas diferenças por dev, bilateral): razão = 0.750 [IC95% 0.505; 1.113], t = -1.481, gl = 34.6, p = 0.148
+E3 – Previsão prévia dos devs (média geométrica IA/sem IA): 0.738 (-26.2%)
 
-== Pergunta 2 (adendo do protocolo, 12/11/2026): tamanho da tarefa × IA, 4 grupos ==
-Corte na mediana da previsão sem IA: 90 min (curta: <= 90)
-n por grupo: Curta sem IA = 58; Curta com IA = 71; Longa sem IA = 52; Longa com IA = 65
-Média geométrica de tempo real/previsto: Curta sem IA = 0.82; Curta com IA = 0.95; Longa sem IA = 0.65; Longa com IA = 0.80
-Shapiro-Wilk nos resíduos: W = 0.994, p = 0.412
-Levene (mediana): F = 0.10, p = 0.959
-ANOVA: F(3, 242) = 3.60, p = 0.014; eta² = 0.043
-Kruskal-Wallis: H(3) = 11.45, p = 0.010
-Tukey HSD (razão = grupo A ÷ grupo B, IC 95% e p corrigidos):
-  Curta com IA ÷ Curta sem IA: razão = 1.16 [0.86; 1.56], p = 0.556, d = 0.235
-  Longa com IA ÷ Curta com IA: razão = 0.84 [0.63; 1.11], p = 0.377, d = -0.278
-  Longa sem IA ÷ Curta com IA: razão = 0.68 [0.50; 0.92], p = 0.007, d = -0.606
-  Longa com IA ÷ Curta sem IA: razão = 0.97 [0.72; 1.31], p = 0.995, d = -0.043
-  Longa sem IA ÷ Curta sem IA: razão = 0.79 [0.58; 1.09], p = 0.224, d = -0.362
-  Longa com IA ÷ Longa sem IA: razão = 1.23 [0.90; 1.68], p = 0.309, d = 0.318
+== Pergunta 2: tamanho da tarefa × condição, k = 4 grupos (base combinada) ==
+Corte de tamanho: mediana da previsão sem IA = 120 min
+  Curta·Sem IA  n = 260  média r = -0.009  dp = 0.843  (razão real/previsto = 0.991)
+  Curta·Com IA  n = 317  média r = +0.027  dp = 0.831  (razão real/previsto = 1.027)
+  Longa·Sem IA  n = 149  média r = -0.343  dp = 0.743  (razão real/previsto = 0.710)
+  Longa·Com IA  n = 207  média r = -0.410  dp = 0.921  (razão real/previsto = 0.664)
+Pressupostos: Shapiro-Wilk nos resíduos W = 0.959, p = 1.72e-15; Levene F = 0.380, p = 0.767
+ANOVA de um fator: F(3, 929) = 16.235, p = 2.73e-10, η² = 0.050
+Kruskal-Wallis: H(3) = 35.142, p = 1.14e-07
+Tukey HSD (confirmatório: ANOVA significativa):
+  Curta·Com IA − Curta·Sem IA    razão = 1.036  IC95% [0.864; 1.242]  p ajustado = 0.960
+  Longa·Sem IA − Curta·Sem IA    razão = 0.716  IC95% [0.573; 0.894]  p ajustado = 0.001
+  Longa·Com IA − Curta·Sem IA    razão = 0.669  IC95% [0.547; 0.819]  p ajustado = 0.000
+  Longa·Sem IA − Curta·Com IA    razão = 0.691  IC95% [0.557; 0.857]  p ajustado = 0.000
+  Longa·Com IA − Curta·Com IA    razão = 0.646  IC95% [0.532; 0.784]  p ajustado = 0.000
+  Longa·Com IA − Longa·Sem IA    razão = 0.935  IC95% [0.741; 1.180]  p ajustado = 0.880
+Contraste Curta: com IA ÷ sem IA = 1.036 (IC95% Tukey [0.864; 1.242]), d de Cohen = +0.042, p Tukey = 0.960
+Contraste Longa: com IA ÷ sem IA = 0.935 (IC95% Tukey [0.741; 1.180]), d de Cohen = -0.079, p Tukey = 0.880
+Decisão (α = 0.05): rejeita H0₂ (ANOVA p = 2.73e-10)
+
+Poder: para detectar redução de 20% (dp(d) = 0.724; d_z = 0.31) com poder 80%: n = 67 devs; poder com n = 55: 0.73 (só rodada 1, n = 16: 0.40)
 
 Figura salva em figuras/figura1.png
 
-Total de testes de hipótese executados: 1 confirmatório (t pareado) + 1 alternativo previsto (Wilcoxon) + Shapiro-Wilk + 2 exploratórios (E1 Welch, E2 regressão); pergunta 2: ANOVA + Kruskal-Wallis + Tukey, com Shapiro-Wilk e Levene
+Testes de hipótese executados: P1 confirmatório: t pareado + Shapiro-Wilk (+ Wilcoxon, alternativo previsto); sensibilidade: o mesmo por rodada (S1, S2); P2: ANOVA + Kruskal-Wallis + Tukey HSD (6 pares) + Shapiro-Wilk + Levene; exploratórios: E1 Welch, E2a/E2b regressões dos autores, E4 rodada 2 × rodada 1
