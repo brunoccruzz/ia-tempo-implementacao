@@ -3,6 +3,8 @@
 Projeto Final de **MCEQ 12576 – Métodos de Computação Experimental e Quantitativa** (PUC-Campinas, 2º sem. 2026).
 Equipe: Bruno Arias Alves Cruz, Felipe Corso Pretoni, Victor Reis de Palma.
 
+**Vídeo de apresentação (YouTube, não listado):** https://www.youtube.com/watch?v=kAYJOF5qy1s
+
 ## Perguntas
 **1.** Em desenvolvedores experientes de código aberto resolvendo *issues* reais de seus próprios repositórios, a permissão de uso de assistentes de IA está associada à redução do tempo de implementação, comparada à proibição do uso?
 
